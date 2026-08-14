@@ -9,7 +9,7 @@
 |---|---|---|
 | Nguyễn Tuấn Vũ | 2A202601845 | ChatGPT launch; ChatGPT Plugins |
 | Phạm Hải Yến | 2A202601152 | GPT-4o; ChatGPT Search |
-| Hải Châu | 2A20260xxxx | ChatGPT Enterprise; GPTs |
+| Hải Châu | 2A202601912 | ChatGPT Enterprise; GPTs |
 | Mai Hồng Sơn | 2A20260xxxx | ChatGPT Agent; ChatGPT Work |
 
 
