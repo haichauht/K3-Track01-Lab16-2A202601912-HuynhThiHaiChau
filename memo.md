@@ -1,83 +1,60 @@
 # Memo Teardown — ChatGPT
 
-**Nhóm:** Track 1 — AI Product
-**Ngày rà soát:** 14/08/2026
+**Nhóm:** Track 1 · **Thành viên:** Nguyễn Tuấn Vũ — 2A202601845; Phạm Hải Yến — 2A202601152; Huỳnh Thị Hải Châu — 2A202601912; Mai Hồng Sơn — 2A202601921
 
-## Thành viên và phân công nguồn
+**Vì sao chọn sản phẩm này:** ChatGPT thỏa cả ba tiêu chí: AI trực tiếp tạo ra giá trị cốt lõi; có đủ nguồn công khai để kiểm chứng hơn sáu quyết định sản phẩm; và JTBD đã dịch chuyển rõ từ “giúp tôi tạo câu trả lời/bản nháp” sang “giúp tôi hoàn thành một đầu việc có thể kiểm tra và sử dụng”.
 
-| Thành viên | Mã sinh viên | Hai mốc/nguồn chính phụ trách |
+**§1. Timeline các cập nhật lớn**
+
+| Thời điểm | Cập nhật | Context lúc đó | Nguyên lý |
+|---|---|---|---|
+| 11/2022 | **Quyết định phát hành ChatGPT dưới dạng research preview miễn phí trên web.** Giao diện hội thoại hạ thấp rào cản thử nghiệm và chủ động thu phản hồi về điểm mạnh, điểm yếu của hệ thống. [Nguồn gốc: OpenAI — “Introducing ChatGPT” — 30/11/2022](https://openai.com/index/chatgpt/). | AI tạo sinh đã chứng minh utility trong một vertical như coding qua [GitHub Copilot GA — 21/06/2022](https://github.blog/news-insights/product-news/github-copilot-is-generally-available-to-all-developers/), nhưng JTBD đại trà và failure mode ngoài phòng lab còn chưa rõ. Quyết định quan trọng không chỉ là mở model, mà là tạo một product surface để quan sát hành vi thật. | **Phân phối để học:** giao diện dễ tiếp cận → nhiều tình huống sử dụng thật → lộ JTBD và lỗi chưa biết → dữ liệu phản hồi cho vòng cải tiến. Distribution đồng thời là research infrastructure. |
+| 03/2023 | **Quyết định mở ChatGPT thành một lớp điều phối công cụ qua Plugins.** Sản phẩm có thể truy cập thông tin mới, chạy tính toán và gọi dịch vụ bên thứ ba; rollout bắt đầu với nhóm nhỏ. [Nguồn gốc: OpenAI — “ChatGPT plugins” — 23/03/2023](https://openai.com/index/chatgpt-plugins/). | Một model thuần bị giới hạn bởi dữ liệu huấn luyện và đầu ra văn bản. Trước đó, [Microsoft đưa hội thoại AI vào Bing và Edge — 07/02/2023](https://blogs.microsoft.com/blog/2023/02/07/reinventing-search-with-a-new-ai-powered-microsoft-bing-and-edge-your-copilot-for-the-web/), khiến retrieval và khả năng hành động trở thành mặt trận cạnh tranh mới. Đổi lại, kết nối công cụ tạo thêm rủi ro permission và tác động ngoài đời thật. | **Từ intelligence đến utility:** năng lực model chỉ trở thành giá trị công việc khi được nối với data, tools và workflow. Mức độ hành động càng cao thì permission, transparency và safety càng phải trở thành một phần của UX. |
+| 08/2023 | **Quyết định tạo ChatGPT Enterprise cho buyer tổ chức.** Sản phẩm bổ sung privacy/security, SSO, admin console, usage insights và cơ chế triển khai ở quy mô doanh nghiệp. [Nguồn gốc: OpenAI — “Introducing ChatGPT Enterprise” — 28/08/2023](https://openai.com/index/introducing-chatgpt-enterprise/). | Buyer chuyển từ cá nhân tự thử sang tổ chức phải quản trị dữ liệu và adoption. [Microsoft công bố Bing Chat Enterprise — 18/07/2023](https://blogs.microsoft.com/blog/2023/07/18/furthering-our-ai-ambitions-announcing-bing-chat-enterprise-and-microsoft-365-copilot-pricing/) với commercial data protection, cho thấy model quality không đủ để vượt rào cản mua hàng của doanh nghiệp. | **Trust mở khóa segment:** với enterprise, security, governance, admin control và deployment không phải “lớp bọc” quanh model; chúng là phần của core product giúp người dùng được phép sử dụng AI trong công việc. |
+| 11/2023 | **Quyết định cho người không biết code tạo GPT chuyên biệt.** User có thể đóng gói instructions, knowledge và capabilities thành một phiên bản ChatGPT theo mục đích riêng. [Nguồn gốc: OpenAI — “Introducing GPTs” — 06/11/2023](https://openai.com/index/introducing-gpts/). | Một assistant general-purpose khó chứa đủ context và quy trình của mọi domain. Cùng giai đoạn, [Microsoft công bố Copilot Studio — 15/11/2023](https://www.microsoft.com/en-us/microsoft-copilot/blog/copilot-studio/announcing-microsoft-copilot-studio-customize-copilot-for-microsoft-365-and-build-your-own-standalone-copilots/), cho thấy customization đang trở thành một lớp sản phẩm riêng. Trade-off là chất lượng hệ sinh thái phụ thuộc vào người tạo và khả năng khám phá đúng GPT. | **Platform hóa expertise:** platform cung cấp model, tools và distribution; domain expert cung cấp context, quy tắc và workflow. Specialization được mở rộng bằng supply của user thay vì chỉ bằng roadmap nội bộ. |
+| 05/2024 | **Quyết định đưa GPT‑4o thành nền cho tương tác đa phương thức thời gian thực.** Model xử lý text, vision và audio theo hướng end-to-end; hãng công bố phản hồi audio trung bình 320 ms. Text/image được mở trước, voice đầy đủ rollout sau. [Nguồn gốc: OpenAI — “Hello GPT‑4o” — 13/05/2024](https://openai.com/index/hello-gpt-4o/); [đối chiếu độc lập: Axios — 13/05/2024](https://www.axios.com/2024/05/13/openai-google-chatgpt-ai). | Voice Mode cũ đi qua ba model nên chậm và làm mất tín hiệu như giọng điệu; [Google đã công bố Gemini 1.5 — 15/02/2024](https://blog.google/innovation-and-ai/products/google-gemini-next-generation-model-february-2024/), đưa multimodality và long context thành mặt trận cạnh tranh. Capability demo không đồng nghĩa với availability đầy đủ trong ngày ra mắt. | **Giảm ma sát tương tác:** độ đúng là điều kiện cần, nhưng latency, tính tự nhiên và khả năng nhận nhiều modality mới quyết định user có đưa đủ context và duy trì flow hay không. Product value = capability × chất lượng interaction × khả năng rollout. |
+| 10/2024 | **Quyết định tích hợp web search vào luồng hội thoại cốt lõi.** ChatGPT tự quyết định khi cần search hoặc để user kích hoạt, giữ context qua câu hỏi nối tiếp và trả lời kèm source links; access ban đầu theo tier. [Nguồn gốc: OpenAI — “Introducing ChatGPT search” — 31/10/2024](https://openai.com/index/introducing-chatgpt-search/); [đối chiếu độc lập: Axios — 31/10/2024](https://www.axios.com/2024/10/31/chatgpt-search-engine-openai). | [SearchGPT Prototype — 25/07/2024](https://openai.com/index/searchgpt-prototype/) đã thử với nhóm nhỏ user/publisher trước khi tích hợp vào ChatGPT; ba ngày trước launch, [Google mở AI Overviews tới hơn 100 quốc gia](https://blog.google/products-and-platforms/products/search/ai-overviews-search-october-2024/). Citation tăng khả năng kiểm tra nhưng không tự bảo đảm nguồn hay kết luận đúng. | **Freshness cần provenance:** với JTBD research, câu trả lời phải vừa cập nhật vừa truy nguyên được. Prototype → feedback → core integration giúp học trước khi biến một capability rủi ro thành hành vi mặc định của sản phẩm. |
+| 07/2025 | **Quyết định hợp nhất research và action thành ChatGPT Agent.** Agent kết hợp Operator, Deep Research và ChatGPT, sử dụng virtual computer, chuyển giữa reasoning/action và xin quyền trước hành động hệ trọng. [Nguồn gốc: OpenAI — “Introducing ChatGPT agent: bridging research and action” — 17/07/2025](https://openai.com/index/introducing-chatgpt-agent/). | Research và thao tác trước đó nằm ở hai trải nghiệm khác nhau; [Anthropic đã giới thiệu computer use — 22/10/2024](https://www.anthropic.com/news/3-5-models-and-computer-use), cho thấy computer-using agent là hướng cạnh tranh chung. Khi output chuyển thành action thật, cost of error cao hơn một câu trả lời sai. | **Tăng tự chủ phải tăng kiểm soát:** unit of value chuyển từ answer sang task completion, nên product quality phải bao gồm plan visibility, confirmation, interrupt/takeover và recoverability—not chỉ độ đúng của model. |
+| 07/2026 | **Quyết định mở rộng ChatGPT thành môi trường Work cho đầu việc dài và artifact hoàn chỉnh.** Work dùng app/file context, theo project nhiều giờ và tạo slide, sheet, doc hoặc web app để user review. [Nguồn gốc: OpenAI — “ChatGPT is now a partner for your most ambitious work” — 09/07/2026](https://openai.com/index/chatgpt-for-your-most-ambitious-work/). | Product surface dịch từ một phiên chat hoặc task ngắn sang workflow có trạng thái, nhiều công cụ và finished materials; [OpenAI Docs — “ChatGPT use cases” — truy cập 14/08/2026](https://learn.chatgpt.com/use-cases) cũng tổ chức giá trị quanh workflow và artifact có thể review. Đây là positioning/capability do hãng công bố, không phải bằng chứng rằng mọi task đều hoàn thành thành công. | **Đơn vị giá trị là work product:** khi user giao goal thay vì prompt, chất lượng phải được đo ở task hoàn tất, artifact dùng được và khả năng review/chỉnh sửa. Context, tools và governance trở thành một hệ thống trải nghiệm thống nhất. |
+
+**Vì sao chọn những mốc này:** Tám mốc đều thay đổi ít nhất một trong bốn biến cấp sản phẩm—interaction, segment/buyer, platform boundary hoặc unit of value—và tạo thành chuỗi conversation → tools → organization → specialization → natural interaction → fresh information → delegated action → finished work. Nhóm loại Plus và các lần refresh model vì chủ yếu đổi packaging/capability; loại Voice/Image 2023, Memory và Canvas vì là feature hẹp hơn các hướng đã được GPT‑4o, Search hoặc Work đại diện; Operator và Deep Research được xem là precursor đã hội tụ trong Agent.
+
+**§2. Tệp user & JTBD**
+
+| | Early adopters | Tệp hiện tại |
 |---|---|---|
-| Nguyễn Tuấn Vũ | 2A202601845 | ChatGPT launch; ChatGPT Plugins |
-| Phạm Hải Yến | 2A202601152 | GPT-4o; ChatGPT Search |
-| Hải Châu | 2A202601912 | ChatGPT Enterprise; GPTs |
-| Mai Hồng Sơn | 2A20260xxxx | ChatGPT Agent; ChatGPT Work |
+| Đặc điểm | Cá nhân làm knowledge work có mức tự chủ và hiểu biết kỹ thuật tương đối cao—điển hình là developer, maker hoặc sinh viên khối kỹ thuật—thường tạo text/code trên máy tính, tự kiểm tra được output và chấp nhận thử một công cụ còn lỗi trong task có hậu quả thấp. | Individual contributor và team chịu trách nhiệm cho deliverable có người duyệt—điển hình là PM, analyst, marketing/operations hoặc engineer trong tổ chức—phải làm qua company files, web và nhiều ứng dụng; cần nguồn, quyền truy cập, auditability và output có thể chỉnh sửa. |
+| JTBD chính | “Khi bị kẹt ở một vấn đề hoặc chưa biết bắt đầu bản nháp/code từ đâu, giúp tôi nhanh chóng tạo một phương án đầu tiên mà tôi có thể tự kiểm tra và tiếp tục hoàn thiện, để giảm thời gian tìm kiếm và vượt qua trang trắng.” | “Khi được giao một đầu việc cần tổng hợp nhiều nguồn và công cụ, hãy dùng context tôi cho phép để research và thực hiện các bước, nêu nguồn/điểm chưa chắc chắn, xin duyệt trước hành động hệ trọng và trả lại một artifact có thể review, chỉnh sửa và dùng đúng hạn.” |
+| Trước đó họ làm bằng cách nào | Google → mở nhiều link/docs/thread → tự tổng hợp → viết hoặc code từ đầu; chuyển sang calculator, IDE hoặc SaaS riêng khi cần tính toán và thực thi. | Chuyển qua browser, email, docs, spreadsheet, BI/IDE và automation; tự copy/paste context, theo dõi trạng thái, xin duyệt và ghép nhiều output thành deliverable cuối. |
 
+**Dịch chuyển tệp:** Mốc Enterprise (08/2023) đổi buyer từ cá nhân sang tổ chức bằng trust/governance; GPTs (11/2023) cho domain expert đóng gói context; GPT‑4o và Search (05–10/2024) giảm chi phí đưa context và kiểm chứng thông tin; Agent rồi Work (07/2025–07/2026) mở JTBD từ “hỗ trợ từng bước” sang “giao goal và giám sát để nhận artifact”. Vì vậy, segment dịch từ early adopter tự chịu rủi ro và tự lắp workflow sang knowledge worker/team cần outcome nhưng bị ràng buộc bởi nguồn, quyền và accountability.
 
-**Vì sao chọn sản phẩm này:** ChatGPT thỏa cả ba tiêu chí: AI là trải nghiệm cốt lõi; có đủ nguồn công khai để dựng timeline trên sáu mốc; và JTBD có thể quan sát rõ từ “nhận câu trả lời” tới “giao mục tiêu và nhận finished work”. Phạm vi memo là ChatGPT như một sản phẩm end-user, không phải toàn bộ OpenAI API.
+**Switching cost (map 4 forces):**
 
-## §1. Timeline các quyết định sản phẩm lớn
+- **Push — đẩy khỏi cách cũ:** workflow nhiều tab/app làm mất context; user tốn thời gian tìm nguồn, copy/paste, chuyển trạng thái, ghép artifact và theo dõi bước nào đã được duyệt.
+- **Pull — kéo sang ChatGPT:** một conversation giữ goal/context và có thể phối hợp multimodal input, web, files, tools, action và artifact creation; Search, Agent và Work lần lượt mở rộng lời hứa này.
+- **Anxiety — cản chuyển sang AI:** hallucination, nguồn yếu, rò rỉ dữ liệu, permission quá rộng, prompt injection và hậu quả khi agent hành động sai; cost of error tăng từ “sửa một câu” lên “hoàn tác một action”.
+- **Habit — giữ ở giải pháp cũ:** Google, Microsoft 365, IDE và SaaS chuyên dụng đã nằm trong quy trình, có dữ liệu, đồng nghiệp, quyền và niềm tin sẵn có. Ngược lại, khi user đã cấu hình project context, instructions, integrations và recurring workflow trong ChatGPT, chi phí tái tạo setup đó cũng trở thành switching cost giữ họ ở lại.
 
-| Thời điểm | Cập nhật | Context lúc đó | Nguyên lý | Chủ nguồn |
-|---|---|---|---|---|
-| 11/2022 | **ChatGPT research preview.** OpenAI đưa mô hình hội thoại thành sản phẩm miễn phí, dễ tiếp cận và chủ động thu feedback từ usage thật. [Nguồn OpenAI](https://openai.com/index/chatgpt/) | JTBD và failure modes của LLM trong sử dụng đại trà chưa rõ; research preview tạo lượng interaction cần thiết để khám phá use case thực. | **Vòng lặp học:** ship → observe → learn → improve. Distribution đồng thời là learning mechanism. | Nguyễn Tuấn Vũ |
-| 03/2023 | **ChatGPT Plugins.** ChatGPT có thể truy cập thông tin mới, thực hiện computation và kết nối dịch vụ bên ngoài theo yêu cầu user. [Nguồn OpenAI](https://openai.com/index/chatgpt-plugins/) | Model thuần túy bị giới hạn bởi training data và mặc định chỉ sinh text; nhiều JTBD cần dữ liệu hiện tại và hành động trong tool. | **Model capability → product capability:** intelligence chỉ trở thành utility khi được nối với data, tools và workflow. | Nguyễn Tuấn Vũ |
-| 08/2023 | **ChatGPT Enterprise.** OpenAI bổ sung privacy, security, SSO, admin console, analytics và khả năng triển khai ở quy mô tổ chức. [Nguồn OpenAI](https://openai.com/index/introducing-chatgpt-enterprise/) | Người mua chuyển từ individual user sang tổ chức; tiêu chuẩn “tốt” bổ sung governance, kiểm soát dữ liệu và khả năng vận hành. | **Trust mở khóa segment:** model là đầu vào; enterprise product cần wrapper gồm security, governance, deployment và organizational adoption. | Hải Châu |
-| 11/2023 | **GPTs.** Người không cần code có thể tạo ChatGPT chuyên biệt bằng instructions, knowledge và actions. [Nguồn OpenAI](https://openai.com/index/introducing-gpts/) | Một assistant general-purpose không thể tự bao phủ mọi domain và workflow; domain expert có thể đóng gói hiểu biết thành use case cụ thể. | **Platformization:** OpenAI cung cấp model và distribution; ecosystem cung cấp specialization. GPT chỉ có prompt là wrapper mỏng, chưa tự tạo moat. | Hải Châu |
-| 05/2024 | **GPT-4o.** Model end-to-end xử lý text, vision và audio; OpenAI công bố độ trễ audio trung bình khoảng 320 ms. Text/image được mở rộng trước, audio rollout dần. [Nguồn OpenAI](https://openai.com/index/hello-gpt-4o/) | Voice Mode cũ đi qua nhiều model và có độ trễ cao; interaction bằng text giới hạn tốc độ và lượng context user truyền cho AI. | **Định nghĩa “tốt” thay đổi:** đúng chưa đủ; assistant còn phải nhanh, tự nhiên và hiểu nhiều modality. | Phạm Hải Yến |
-| 10/2024 | **ChatGPT Search.** ChatGPT có thể tự tìm web hoặc để user kích hoạt search, sau đó tổng hợp thông tin mới và dẫn link nguồn. [Nguồn OpenAI](https://openai.com/index/introducing-chatgpt-search/) | SearchGPT đã được dùng như prototype để lấy feedback trước khi khả năng search được đưa vào sản phẩm lõi. | **Current + verifiable:** câu trả lời cần cập nhật và truy nguyên được. Workflow nhiều tab được rút thành retrieve → synthesize → answer → cite trong một hội thoại. | Phạm Hải Yến |
-| 07/2025 | **ChatGPT Agent.** OpenAI hợp nhất khả năng research nhiều bước và computer use; agent có thể chọn browser, terminal, connectors và tools để thực hiện task. [Nguồn OpenAI](https://openai.com/index/introducing-chatgpt-agent/) | Operator và Deep Research đã chứng minh hai phần riêng của workflow: thao tác và research. Product decision là orchestration chúng trong một trải nghiệm. | **“Tell me” → “Do it for me”:** đơn vị giá trị chuyển từ lời khuyên sang task completion; confirmation và supervision trở nên quan trọng hơn. | Mai Hồng Sơn |
-| 07/2026 | **ChatGPT Work.** ChatGPT làm việc qua apps, files và context trong thời gian dài để tạo spreadsheet, slide, document và web app có thể sử dụng. [Nguồn OpenAI](https://openai.com/index/chatgpt-for-your-most-ambitious-work/) | Usage đã dịch từ task ngắn sang project nhiều bước và artifact hoàn chỉnh; chat đơn lẻ không còn là work surface đủ mạnh. | **Finished work:** thước đo chuyển từ answer quality sang successful task và usable deliverable. Moat tiềm năng nằm ở context, workflow, tools, governance và switching cost. | Mai Hồng Sơn |
+**§3. Ba dự đoán hướng đi (6–12 tháng tới)**
 
-**Vì sao chọn tám mốc này:** Mỗi mốc thay đổi ít nhất một trong bốn yếu tố: interaction, segment, platform hoặc đơn vị giá trị. Chuỗi quyết định tạo thesis nhất quán: **conversation → tools → workplace → specialization → natural interaction → fresh information → delegation → finished work**.
+**Dự đoán 1** *(loại: mở rộng tính năng)*
+- **Dự đoán:** Đến 08/2027, ranh giới giữa chat, search, code và agent sẽ mờ hơn: user đưa goal ở một điểm vào, hệ thống tự chọn công cụ, giữ một plan/trạng thái xuyên suốt và trả artifact chỉnh sửa được. Tín hiệu kiểm chứng là UI giảm yêu cầu user tự chọn mode và hiển thị rõ plan, tool đang dùng cùng trạng thái hoàn thành.
+- **Lập luận:** Chuỗi Plugins (03/2023) → Search (10/2024) → Agent (07/2025) → Work (07/2026) ở §1 cho thấy capability riêng liên tục được hấp thụ vào core workflow. JTBD hiện tại ở §2 là hoàn thành một đầu việc đa nguồn; việc buộc user tự routing giữa nhiều mode sẽ tái tạo đúng ma sát chuyển công cụ mà sản phẩm đang cố loại bỏ.
 
-Các mốc Plus, GPT-4, Voice/Image 2023, Memory, Canvas, Operator và Deep Research vẫn quan trọng nhưng được loại khỏi tám mốc chính: hoặc chủ yếu là monetization/model refresh, hoặc đã được một mốc sau đại diện rõ hơn cho cùng hướng product.
+**Dự đoán 2** *(loại: mở rộng segment / đe dọa Big Tech)*
+- **Dự đoán:** Đến 08/2027, provenance và control sẽ thành lớp UX mặc định cho task có action: nguồn gắn với claim/artifact, quyền theo từng app/data scope, preview và approval trước bước hệ trọng, action log cùng checkpoint/undo. Tín hiệu kiểm chứng là các control này xuất hiện ngay trong workflow người dùng và admin console, không chỉ nằm trong policy hoặc trang trợ giúp.
+- **Lập luận:** Enterprise (08/2023) chỉ mở được segment tổ chức khi bổ sung governance; Search (10/2024) làm nguồn visible; Agent và Work (07/2025–07/2026) tăng cost of error vì chạm dữ liệu và thực hiện action thật. Anxiety ở §2 vì vậy biến trust/control thành điều kiện adoption và là cách ChatGPT đối đầu lợi thế dữ liệu, identity và admin sẵn có của Microsoft/Google.
 
-## §2. Tệp user và JTBD
+**Dự đoán 3** *(loại: mô hình kiếm tiền)*
+- **Dự đoán:** Đến 08/2027, gói doanh nghiệp vẫn có thể giữ phí theo seat nhưng sẽ bổ sung rõ hơn credits/usage cho công việc dài và analytics theo run/task—ví dụ tỷ lệ hoàn tất, thời gian xử lý, lần can thiệp hoặc artifact tạo ra—thay vì chỉ đếm message. Tín hiệu kiểm chứng là pricing/admin dashboard tách chat ngắn khỏi long-running work và giúp buyer quy đổi usage thành năng suất hoặc cycle time.
+- **Lập luận:** GPTs (11/2023) đóng gói expertise; Agent (07/2025) đổi đơn vị giá trị sang task; Work (07/2026) đổi lời hứa sang finished material và đã làm usage phụ thuộc độ phức tạp công việc. Tệp PM/analyst/operations/team ở §2 chịu trách nhiệm cho deliverable và thời hạn, nên buyer cần đo outcome/cost của workflow để biện minh ngân sách—không chỉ số lượt chat.
 
-| | Early adopters 2022–2023 | Tệp hiện tại |
-|---|---|---|
-| Đặc điểm | Developer, student, creator và knowledge worker tự chủ cao; quen Google, Stack Overflow, Reddit và sẵn sàng thử công nghệ mới. | Cá nhân và tổ chức làm knowledge work; cần research, phân tích, viết, coding và tạo artifact qua nhiều nguồn dữ liệu/công cụ. |
-| JTBD chính | “Khi bị kẹt ở một vấn đề hoặc blank page, giúp tôi đi nhanh từ câu hỏi tới explanation/code/draft để tôi tiếp tục công việc.” | “Khi có một goal cùng files và context, hãy research, phối hợp công cụ và trả lại một output tôi có thể kiểm tra, chỉnh sửa và sử dụng.” |
-| Trước đó họ làm bằng cách nào | Search nhiều lần → mở nhiều trang → đọc documentation → tự tổng hợp → tự viết hoặc code. | Chuyển qua browser, email, docs, spreadsheet, BI/IDE và công cụ automation; tự copy/paste context và điều phối từng bước. |
-
-**Dịch chuyển tệp:** Enterprise mở segment tổ chức; GPTs mở specialization; GPT-4o và Search giảm rào cản interaction/research; Agent và Work mở nhóm user muốn giao cả goal thay vì xin trợ giúp từng bước.
-
-### Switching cost — map 4 forces
-
-- **Push:** workflow cũ phân mảnh, tốn thời gian chuyển app, tìm kiếm, tổng hợp và dựng artifact.
-- **Pull:** ChatGPT gom conversation, multimodal input, web, files, tools và artifact creation trong một context.
-- **Anxiety:** hallucination, nguồn yếu, privacy, prompt injection và hậu quả thật khi agent hành động sai.
-- **Habit:** Google, Microsoft 365, IDE, SaaS chuyên dụng và quy trình nội bộ đã có trust, dữ liệu và thói quen sử dụng.
-
-Điều giữ user ở lại không chỉ là model: lịch sử/context, project files, integrations, workspace chung, governance và chi phí học lại workflow tạo switching cost mạnh hơn.
-
-## §3. Ba dự đoán hướng đi trong 6–12 tháng tới
-
-### Dự đoán 1 — Work trở thành product surface mặc định cho task dài
-
-- **Loại:** mở rộng tính năng/segment.
-- **Dự đoán:** Ranh giới giữa chat, research và agent mode tiếp tục mờ đi; user bắt đầu bằng goal, còn hệ thống tự chọn workflow.
-- **Lập luận:** Timeline liên tục hấp thụ capability riêng lẻ vào sản phẩm lõi: Plugins → Search → Agent → Work.
-
-### Dự đoán 2 — Trust và control trở thành lớp cạnh tranh bắt buộc
-
-- **Loại:** moat/đe dọa Big Tech.
-- **Dự đoán:** Citation provenance, approval, audit trail, permission theo tool và policy theo workspace sẽ được làm rõ hơn trong UX.
-- **Lập luận:** Khi AI chuyển từ trả lời sang hành động, cost of error tăng từ “câu trả lời sai” thành thay đổi trên hệ thống thật.
-
-### Dự đoán 3 — Thành công được đo bằng outcome thay vì số lượt chat
-
-- **Loại:** mô hình sản phẩm/kiếm tiền.
-- **Dự đoán:** Packaging và analytics sẽ dịch dần sang task completion, chất lượng artifact và thời gian công việc tiết kiệm được.
-- **Lập luận:** ChatGPT Work đã đổi unit of value sang finished deliverable; seat hoặc message count đơn thuần không phản ánh đầy đủ giá trị đó.
-
-## §4. AI Log và kiểm chứng
+**§4. AI Log**
 
 | Việc | AI làm hay nhóm làm? | Nhóm kiểm chứng/phán đoán lại thế nào? |
 |---|---|---|
-| Trích timeline và hyperlink từ PDF | AI | So với PDF gốc; kiểm tra đủ 8 link nguồn chính và đúng mốc. |
-| Tổng hợp context và viết nguyên lý | AI đề xuất | Nhóm phân biệt fact có nguồn với inference PM; không trình bày moat/JTBD như phát ngôn của OpenAI. |
-| Chọn 8 mốc, loại các mốc còn lại | Nhóm quyết định, AI hỗ trợ cấu trúc | Kiểm tra mỗi mốc có đổi product promise, segment, platform hoặc workflow. |
-| Xác nhận nguồn trước khi nộp | Bốn thành viên | Mỗi người tự mở hai link được phân công, đối chiếu ngày/nội dung và ghi ngày truy cập. |
-
-
+| Chọn sản phẩm, chia mốc và đặt tiêu chí giữ/loại | Nhóm chọn ChatGPT, phân công mỗi người hai mốc và quyết định tiêu chí; AI hỗ trợ so sánh các cách sắp timeline. | Nhóm chỉ giữ mốc làm đổi interaction, segment/buyer, platform boundary hoặc unit of value; các model refresh/feature hẹp được phản biện và loại trong giới hạn tám mốc. |
+| Tìm nguồn và trích fact | AI hỗ trợ tìm từ khóa/link, tóm tắt bản đầu và cảnh báo claim cần kiểm tra; từng thành viên chọn nguồn cho hai mốc của mình. | Mỗi owner chịu trách nhiệm tự mở bài gốc và nguồn context, đối chiếu tiêu đề/ngày/capability/phạm vi rollout. Memo tách nguồn gốc, nguồn đối chiếu và suy luận; không dùng Product Hunt/Hacker News để xác nhận ngày, không đồng nhất demo với availability và không coi thông điệp hãng là bằng chứng adoption. |
+| Revert nguyên lý, xác định user/JTBD, 4 forces và dự đoán | Nhóm đưa ra phán đoán product và chọn kết luận cuối; AI tạo bản nháp diễn đạt, gợi ý phản biện và chỉ ra chỗ chưa nối §1–§2. | Với mỗi nguyên lý, nhóm kiểm tra lại ba mắt xích: quyết định giải quyết friction nào, trade-off mới là gì, và hành vi/JTBD nào thay đổi. Dự đoán chỉ được giữ khi có dấu hiệu kiểm chứng và dẫn được về ít nhất một mốc cùng một lực/user need. |
+| Gộp và biên tập memo | AI tham gia đáng kể vào việc cấu trúc lại nội dung từ báo cáo cá nhân, rút gọn theo form và rà tính nhất quán; nhóm quyết định nội dung nào được giữ. | Nhóm rà bản cuối theo rubric, kiểm tra 8 mốc/3 dự đoán/4 forces, đúng tên–MSSV và link truy cập được; mọi nguyên lý, segment, moat và prediction được trình bày là inference của nhóm, không phải kết luận có sẵn trong nguồn. |
