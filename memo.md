@@ -12,7 +12,6 @@
 | Hải Châu | 2A20260xxxx | ChatGPT Enterprise; GPTs |
 | Mai Hồng Sơn | 2A20260xxxx | ChatGPT Agent; ChatGPT Work |
 
-> Mỗi thành viên phải tự mở lại hai link mình phụ trách trước khi nộp. AI có thể tổng hợp, nhưng không thay thế bước kiểm chứng nguồn của thành viên.
 
 **Vì sao chọn sản phẩm này:** ChatGPT thỏa cả ba tiêu chí: AI là trải nghiệm cốt lõi; có đủ nguồn công khai để dựng timeline trên sáu mốc; và JTBD có thể quan sát rõ từ “nhận câu trả lời” tới “giao mục tiêu và nhận finished work”. Phạm vi memo là ChatGPT như một sản phẩm end-user, không phải toàn bộ OpenAI API.
 
@@ -81,11 +80,4 @@ Các mốc Plus, GPT-4, Voice/Image 2023, Memory, Canvas, Operator và Deep Rese
 | Chọn 8 mốc, loại các mốc còn lại | Nhóm quyết định, AI hỗ trợ cấu trúc | Kiểm tra mỗi mốc có đổi product promise, segment, platform hoặc workflow. |
 | Xác nhận nguồn trước khi nộp | Bốn thành viên | Mỗi người tự mở hai link được phân công, đối chiếu ngày/nội dung và ghi ngày truy cập. |
 
-## Checklist trước khi nộp
 
-- [ ] Nguyễn Tuấn Vũ đã mở và xác nhận hai nguồn.
-- [ ] Phạm Hải Yến đã mở và xác nhận hai nguồn.
-- [ ] Hải Châu đã mở và xác nhận hai nguồn.
-- [ ] Mai Hồng Sơn đã mở và xác nhận hai nguồn.
-- [ ] Thay hai mã sinh viên còn để dạng 2A20260xxxx.
-- [ ] Nhóm thống nhất ba dự đoán là phán đoán của nhóm, không phải fact từ nguồn.
