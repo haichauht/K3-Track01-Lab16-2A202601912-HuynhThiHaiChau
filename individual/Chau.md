@@ -65,7 +65,7 @@ Doanh nghiệp cần assistant gắn với knowledge riêng và policy riêng. V
 
 | Hạng mục | AI hỗ trợ | Phần Châu thực hiện và kiểm chứng |
 |---|---|---|
-| Chọn hai cột mốc và nguồn | Gợi ý thêm từ khóa và nguồn có thể tham khảo. | Châu chọn Enterprise và GPTs vì chúng thể hiện hai thay đổi lớn về segment và platform; đồng thời chọn [C1]–[C4] làm nguồn fact và context. |
-| Kiểm chứng fact | Hỗ trợ gom các claim thành bảng để rà soát, không quyết định claim cuối. | Châu trực tiếp đọc nguồn, đối chiếu ngày ra mắt, capability, chính sách dữ liệu và phân biệt GPTs với GPT Store. |
-| Phân tích product | Gợi ý câu hỏi phản biện và một số cách diễn đạt. | Châu xây dựng lập luận về trust, governance, platform hóa, moat, JTBD và switching cost từ evidence đã chọn. |
-| Dự đoán và biên tập bản cuối | Hỗ trợ rà tính nhất quán của thuật ngữ và cấu trúc. | Châu lựa chọn ba dự đoán, viết lại nội dung, kiểm tra nguồn dẫn và chịu trách nhiệm cho kết luận cuối cùng. |
+| Chọn hai cột mốc và nguồn | Đề xuất thêm từ khóa và một số nguồn tham khảo. | Châu chọn Enterprise và GPTs vì chúng thể hiện hai thay đổi lớn về segment và platform; đồng thời chọn [C1]–[C4] làm nguồn fact và context. |
+| Kiểm chứng fact | Hỗ trợ sắp xếp các claim thành bảng để rà soát, không quyết định claim cuối. | Châu tự đọc từng nguồn, đối chiếu ngày ra mắt, capability, chính sách dữ liệu và phân biệt GPTs với GPT Store. |
+| Phân tích product | Đề xuất câu hỏi phản biện và một số cách diễn đạt. | Châu phát triển lập luận về trust, governance, platform hóa, moat, JTBD và switching cost từ evidence đã chọn. |
+| Dự đoán và biên tập bản cuối | Hỗ trợ kiểm tra tính nhất quán của thuật ngữ và cấu trúc. | Châu chọn ba dự đoán, viết lại nội dung, kiểm tra nguồn dẫn và chịu trách nhiệm cho kết luận cuối cùng. |

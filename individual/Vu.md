@@ -78,6 +78,6 @@ Ba dự đoán dưới đây là phương án do Nguyễn Tuấn Vũ chuẩn b�
 
 | Việc | Ai làm? | Cách kiểm chứng |
 |---|---|---|
-| Tổng hợp hai mốc, context và bảng fact | AI hỗ trợ | Đã mở [V1]–[V4], đối chiếu ngày công bố, nội dung tính năng và phạm vi rollout; kết quả được ghi trong bảng kiểm tra fact ở §1. Nguyễn Tuấn Vũ xem lại các nguồn trước khi xác nhận bản nộp. |
-| Viết nguyên lý, JTBD và dự đoán | AI đề xuất bản nháp | Phân biệt rõ fact có nguồn với suy luận product teardown; không trình bày nguyên lý, moat hoặc JTBD như phát ngôn của nguồn. Nguyễn Tuấn Vũ phản biện và chịu trách nhiệm với nhận định cuối cùng. |
-| Dùng Product Hunt | AI xác định là tín hiệu phụ | Không dùng archive động để chứng minh launch date nếu không có snapshot có timestamp. |
+| Tổng hợp hai mốc, context và bảng fact | AI hỗ trợ tổng hợp ban đầu | Vũ đã mở [V1]–[V4], đối chiếu ngày công bố, nội dung tính năng và phạm vi rollout; kết quả được ghi trong bảng kiểm tra fact ở §1. Nguyễn Tuấn Vũ xem lại các nguồn trước khi xác nhận bản nộp. |
+| Viết nguyên lý, JTBD và dự đoán | AI gợi ý bản nháp | Phân biệt rõ fact có nguồn với suy luận product teardown; không trình bày nguyên lý, moat hoặc JTBD như phát ngôn của nguồn. Nguyễn Tuấn Vũ phản biện và chịu trách nhiệm với nhận định cuối cùng. |
+| Dùng Product Hunt | AI gợi ý xem đây là tín hiệu phụ | Không dùng archive động để chứng minh launch date nếu không có snapshot có timestamp. |

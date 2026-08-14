@@ -66,7 +66,7 @@ Các gói và analytics có khả năng nhấn mạnh task hoàn tất, artifact
 
 | Việc | Ai làm? | Cách kiểm chứng |
 |---|---|---|
-| Tìm và hệ thống hóa thông tin về Agent, Work | AI hỗ trợ tìm kiếm, tóm tắt và đề xuất cấu trúc; Mai Hồng Sơn chọn nguồn và hoàn thiện nội dung | Đối chiếu ngày ra mắt, capability và các giới hạn của sản phẩm trực tiếp trên [S1], [S2] và [S5]. |
-| Viết phân tích product (nguyên lý, JTBD, 4 forces, dự đoán) | Mai Hồng Sơn chịu trách nhiệm lập luận; AI hỗ trợ gợi ý cách diễn đạt và phản biện | Các nhận định được trình bày là phân tích/inference của người viết, không phải tuyên bố chính thức của OpenAI hoặc Anthropic. |
-| Kiểm tra nguồn context và cách sử dụng nguồn | Mai Hồng Sơn kiểm tra; AI hỗ trợ rà tính nhất quán giữa claim và nguồn dẫn | [S3] chỉ dùng để minh họa use case/product surface hiện tại, không dùng làm bằng chứng cho sự kiện launch trong quá khứ; [S4] chỉ dùng làm context cạnh tranh. |
-| Biên tập bản cuối | Mai Hồng Sơn | Rà lại phạm vi được giao, liên kết nguồn, thuật ngữ và lỗi diễn đạt trước khi nộp. |
+| Tìm và hệ thống hóa thông tin về Agent, Work | AI hỗ trợ tìm nguồn, tổng hợp và đề xuất cấu trúc; Mai Hồng Sơn chọn nguồn và hoàn thiện nội dung | Kiểm tra lại ngày ra mắt, capability và các giới hạn của sản phẩm trực tiếp trên [S1], [S2] và [S5]. |
+| Viết phân tích product (nguyên lý, JTBD, 4 forces, dự đoán) | Mai Hồng Sơn chịu trách nhiệm lập luận; AI hỗ trợ cách trình bày và câu hỏi phản biện | Các nhận định được trình bày là phân tích/inference của người viết, không phải tuyên bố chính thức của OpenAI hoặc Anthropic. |
+| Kiểm tra nguồn context và cách sử dụng nguồn | Mai Hồng Sơn kiểm tra; AI hỗ trợ rà soát sự nhất quán giữa claim và nguồn dẫn | [S3] chỉ dùng để minh họa use case/product surface hiện tại, không dùng làm bằng chứng cho sự kiện launch trong quá khứ; [S4] chỉ dùng làm context cạnh tranh. |
+| Biên tập bản cuối | Mai Hồng Sơn | Kiểm tra lại phạm vi được giao, liên kết nguồn, thuật ngữ và lỗi diễn đạt trước khi nộp. |
